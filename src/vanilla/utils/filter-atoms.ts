@@ -6,7 +6,7 @@ export function filterAtoms(
   atoms: Set<AnyAtom> | undefined,
   loggerState: AtomLoggerStoreState,
 ): Set<AnyAtom> | undefined {
-  if (!atoms) {
+  if (!atoms?.size) {
     return undefined;
   }
   const result = new Set<AnyAtom>();
