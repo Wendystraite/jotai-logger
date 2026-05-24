@@ -8,7 +8,6 @@ import type { AnyAtom } from '../types/event.js';
 import { AtomEventTypes } from '../types/event.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
 import { filterAtoms } from '../utils/filter-atoms.js';
-import { shouldSetStateInEvent } from '../utils/should-set-state-in-event.js';
 import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
@@ -93,12 +92,11 @@ export function trackDependencies(
     /* v8 ignore next -- storeHooks.m fires only after mountAtom ensures atomState exists -- @preserve */
     if (!atomState) return;
 
-    const currentTransactionEvents = loggerState.currentTransaction?.events;
-    /* v8 ignore next -- is always inside a transaction -- @preserve */
-    if (!currentTransactionEvents) return;
-
     for (const dependency of atomState.d.keys()) {
       if (!shouldShowAtom(loggerState, dependency)) continue;
+
+      // Skip filterAtoms if dep has no events to patch in this transaction.
+      if (!loggerState.currentTransactionEventsByAtom.get(dependency)) continue;
 
       const dependencyMounted = mountedMap.get(dependency);
       /* v8 ignore next -- in Case 1, mountAtom mounts all deps before storeHooks.m(parent) fires -- @preserve */
@@ -124,15 +122,13 @@ export function trackDependencies(
    * Retroactively update the dependents of the atom in the events of the current transaction.
    */
   const updateDependentsInEvents = (atom: AnyAtom, dependents: Set<AnyAtom> | undefined) => {
-    const currentTransactionEvents = loggerState.currentTransaction?.events;
-    /* v8 ignore next -- is always inside a transaction -- @preserve */
-    if (!currentTransactionEvents) return;
+    const atomEvents = loggerState.currentTransactionEventsByAtom.get(atom);
+    /* v8 ignore next -- Case 1 guards ensure atomEvents is truthy; Case 2 relies on trackMounted registering storeHooks.m before trackDependencies, so mounted event is always added first -- @preserve */
+    if (!atomEvents) return;
 
-    for (const event of currentTransactionEvents) {
-      if (event.atom === atom && shouldSetStateInEvent(event)) {
-        if (dependents?.size) event.dependents = dependents;
-        else delete event.dependents;
-      }
+    for (const event of atomEvents) {
+      if (dependents?.size) event.dependents = dependents;
+      else delete event.dependents;
     }
   };
 

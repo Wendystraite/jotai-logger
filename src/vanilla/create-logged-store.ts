@@ -75,6 +75,7 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
     atomsFinalizationRegistry,
     promisesResultsMap: new WeakMap(),
     dependenciesMap: new WeakMap(),
+    currentTransactionEventsByAtom: new Map(),
     transactionsDebounceTimeoutId: undefined,
   };
 

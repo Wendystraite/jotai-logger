@@ -1,48 +1,48 @@
 {
   "name": "read-write-batch",
-  "date": "2026-05-09T18:12:53.474Z",
+  "date": "2026-05-24T19:51:56.376Z",
   "version": null,
   "results": [
     {
       "name": "write 10k",
-      "ops": 205169,
-      "margin": 4.65,
-      "percentSlower": 12.32
-    },
-    {
-      "name": "write 10k [with logger]",
-      "ops": 68107,
-      "margin": 2.21,
-      "percentSlower": 70.89
-    },
-    {
-      "name": "write 10k [with console formatter]",
-      "ops": 56639,
-      "margin": 1.24,
-      "percentSlower": 75.79
-    },
-    {
-      "name": "read 10k",
-      "ops": 233991,
-      "margin": 2.14,
+      "ops": 262429,
+      "margin": 2.08,
       "percentSlower": 0
     },
     {
+      "name": "write 10k [with logger]",
+      "ops": 74202,
+      "margin": 2.22,
+      "percentSlower": 71.72
+    },
+    {
+      "name": "write 10k [with console formatter]",
+      "ops": 62378,
+      "margin": 1.39,
+      "percentSlower": 76.23
+    },
+    {
+      "name": "read 10k",
+      "ops": 257183,
+      "margin": 1.4,
+      "percentSlower": 2
+    },
+    {
       "name": "read 10k [with logger]",
-      "ops": 66416,
-      "margin": 1.49,
-      "percentSlower": 71.62
+      "ops": 73187,
+      "margin": 1.69,
+      "percentSlower": 72.11
     },
     {
       "name": "read 10k [with console formatter]",
-      "ops": 53523,
-      "margin": 1.58,
-      "percentSlower": 77.13
+      "ops": 59380,
+      "margin": 1.55,
+      "percentSlower": 77.37
     }
   ],
   "fastest": {
-    "name": "read 10k",
-    "index": 3
+    "name": "write 10k",
+    "index": 0
   },
   "slowest": {
     "name": "read 10k [with console formatter]",

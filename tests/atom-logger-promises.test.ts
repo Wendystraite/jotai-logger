@@ -1062,4 +1062,37 @@ describe('promises', () => {
       [`resolved initial promise of ${promiseAtom} to 42`, { value: 42 }],
     ]);
   });
+
+  it('should skip patching dep events when dep was already initialized before async atom was read', async () => {
+    // Covers the `continue` branch in track-pending-promises when a dependency was initialized
+    // in a previous transaction and therefore has no events in the current transaction's WeakMap.
+    store = createLoggedStore(store, defaultOptions);
+
+    const dep1 = atom('a');
+    const dep2 = atom('b');
+    // asyncAtom depends on both dep1 (pre-initialized) and dep2 (fresh in same tx)
+    const asyncAtom = atom(async (get) => {
+      const v1 = get(dep1);
+      const v2 = get(dep2);
+      // Never resolves — keeps the atom in a perpetual pending state
+      return new Promise<string>(() => {
+        void v1;
+        void v2;
+      });
+    });
+
+    store.get(dep1); // tx1: dep1 initialized in its own transaction
+    void store.get(asyncAtom); // tx2: dep2 initialized, asyncAtom pending; dep1 has no events → `continue`
+
+    await vi.advanceTimersByTimeAsync(300); // flush the 250ms debounce for tx2
+
+    expect(consoleMock.log.mock.calls).toEqual([
+      [`transaction 1 : retrieved value of ${dep1}`],
+      [`initialized value of ${dep1} to "a"`, { value: 'a' }],
+
+      [`transaction 2 : retrieved value of ${asyncAtom}`],
+      [`initialized value of ${dep2} to "b"`, { value: 'b', pendingPromises: [`${asyncAtom}`] }],
+      [`pending initial promise of ${asyncAtom}`, { dependencies: [`${dep1}`, `${dep2}`] }],
+    ]);
+  });
 });

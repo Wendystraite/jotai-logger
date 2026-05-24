@@ -7,7 +7,6 @@ import type {
 import type { AnyAtom } from '../types/event.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
 import { filterAtoms } from '../utils/filter-atoms.js';
-import { shouldSetStateInEvent } from '../utils/should-set-state-in-event.js';
 import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
@@ -23,20 +22,16 @@ export function trackPendingPromises(
     const atomState = atomStateMap.get(atom);
     if (!atomState || !isPromiseLike(atomState.v)) return;
 
-    const currentTransactionEvents = loggerState.currentTransaction?.events;
-    /* v8 ignore next -- is always inside a transaction -- @preserve */
-    if (!currentTransactionEvents) return;
-
     for (const dependency of atomState.d.keys()) {
       if (!shouldShowAtom(loggerState, dependency)) continue;
       const dependencyAtomState = atomStateMap.get(dependency);
       const pendingPromises = filterAtoms(dependencyAtomState?.p, loggerState);
-      for (const event of currentTransactionEvents) {
-        if (event.atom === dependency && shouldSetStateInEvent(event)) {
-          /* v8 ignore next -- dep passed shouldShowAtom so filterAtoms always returns non-empty -- @preserve */
-          if (pendingPromises?.size) event.pendingPromises = pendingPromises;
-          else delete event.pendingPromises;
-        }
+      const depEvents = loggerState.currentTransactionEventsByAtom.get(dependency);
+      if (!depEvents) continue;
+      for (const event of depEvents) {
+        /* v8 ignore next -- dep passed shouldShowAtom so filterAtoms always returns non-empty -- @preserve */
+        if (pendingPromises?.size) event.pendingPromises = pendingPromises;
+        else delete event.pendingPromises;
       }
     }
   };

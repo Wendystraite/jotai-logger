@@ -221,4 +221,30 @@ describe('dependents', () => {
       ],
     ]);
   });
+
+  it('should skip patching dep events when dep was already mounted before parent was subscribed', () => {
+    // Covers the `continue` branch in updateDependentsOfAtomDependenciesInEvents when
+    // a dep is already mounted (from a prior transaction) and has no events in the current transaction.
+    store = createLoggedStore(store, defaultOptions);
+
+    const depAtom = atom(1);
+    const parentAtom = atom((get) => get(depAtom) * 2);
+
+    store.sub(depAtom, vi.fn()); // tx1: mount depAtom (no dependents yet)
+    store.sub(parentAtom, vi.fn()); // tx2: mount parentAtom (depAtom already mounted — no events in tx2)
+
+    vi.runAllTimers();
+
+    expect(consoleMock.log.mock.calls).toEqual([
+      [`transaction 1 : subscribed to ${depAtom}`],
+      [`initialized value of ${depAtom} to 1`, { value: 1 }],
+      [`mounted ${depAtom}`, { value: 1 }],
+
+      // depAtom is already mounted in tx2, so its events from tx1 are NOT retroactively patched
+      // with dependents — they correctly reflect the state at the time of tx1.
+      [`transaction 2 : subscribed to ${parentAtom}`],
+      [`initialized value of ${parentAtom} to 2`, { value: 2, dependencies: [`${depAtom}`] }],
+      [`mounted ${parentAtom}`, { value: 2, dependencies: [`${depAtom}`] }],
+    ]);
+  });
 });

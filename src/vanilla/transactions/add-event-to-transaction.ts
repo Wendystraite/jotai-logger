@@ -39,6 +39,13 @@ export function addEventToTransaction(
   // Add the event to the current transaction.
   transaction.events.push(event);
 
+  // Index the event by atom for O(1) lookup.
+  if (typeof event.atom !== 'string') {
+    const atomEvents = loggerState.currentTransactionEventsByAtom.get(event.atom);
+    if (atomEvents) atomEvents.push(event);
+    else loggerState.currentTransactionEventsByAtom.set(event.atom, [event]);
+  }
+
   // Reorder the events in the transaction.
   reversePromiseAbortedAndPending(transaction, event);
 }
