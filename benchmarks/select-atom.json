@@ -1,48 +1,48 @@
 {
   "name": "select-atom",
-  "date": "2026-05-09T18:15:44.117Z",
+  "date": "2026-05-25T15:44:33.088Z",
   "version": null,
   "results": [
     {
       "name": "selectAtom 10k writes (relevant key)",
-      "ops": 134577,
-      "margin": 3.83,
-      "percentSlower": 0
+      "ops": 139777,
+      "margin": 2.96,
+      "percentSlower": 0.56
     },
     {
       "name": "selectAtom 10k writes (relevant key) [with logger]",
-      "ops": 44855,
-      "margin": 2.47,
-      "percentSlower": 66.67
+      "ops": 49473,
+      "margin": 2.66,
+      "percentSlower": 64.8
     },
     {
       "name": "selectAtom 10k writes (relevant key) [with console formatter]",
-      "ops": 33893,
-      "margin": 1.81,
-      "percentSlower": 74.82
+      "ops": 35465,
+      "margin": 2.75,
+      "percentSlower": 74.77
     },
     {
       "name": "selectAtom 10k writes (irrelevant key)",
-      "ops": 121182,
-      "margin": 1.54,
-      "percentSlower": 9.95
+      "ops": 140568,
+      "margin": 1.73,
+      "percentSlower": 0
     },
     {
       "name": "selectAtom 10k writes (irrelevant key) [with logger]",
-      "ops": 46035,
-      "margin": 1.69,
-      "percentSlower": 65.79
+      "ops": 50350,
+      "margin": 1.49,
+      "percentSlower": 64.18
     },
     {
       "name": "selectAtom 10k writes (irrelevant key) [with console formatter]",
-      "ops": 34201,
-      "margin": 1.72,
-      "percentSlower": 74.59
+      "ops": 37084,
+      "margin": 1.91,
+      "percentSlower": 73.62
     }
   ],
   "fastest": {
-    "name": "selectAtom 10k writes (relevant key)",
-    "index": 0
+    "name": "selectAtom 10k writes (irrelevant key)",
+    "index": 3
   },
   "slowest": {
     "name": "selectAtom 10k writes (relevant key) [with console formatter]",

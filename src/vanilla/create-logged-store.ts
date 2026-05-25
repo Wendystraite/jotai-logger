@@ -2,6 +2,8 @@ import {
   INTERNAL_buildStoreRev3 as buildStore,
   INTERNAL_getBuildingBlocksRev3 as getBuildingBlocks,
   INTERNAL_initializeStoreHooksRev3 as initializeStoreHooks,
+  type INTERNAL_AtomState as AtomState,
+  type INTERNAL_BuildingBlocks as BuildingBlocks,
 } from 'jotai/vanilla/internals';
 
 import { consoleFormatter } from '../formatters/console/index.js';
@@ -25,8 +27,11 @@ import { trackUnmounted } from './hooks/track-unmounted.js';
 import { trackValueChanges } from './hooks/track-value-changes.js';
 import { createLogTransactionsScheduler } from './log-transactions-scheduler.js';
 import type { AtomId } from './types/event.js';
+import type { AnyAtom } from './types/event.js';
+import type { LoggerHook, LoggerHooks } from './types/logger-hooks.js';
 import type { AtomLoggerOptions } from './types/options.js';
 import type { Store, AtomLoggerStoreState } from './types/store.js';
+import { shouldShowAtom } from './utils/should-show-atom.js';
 
 /**
  * Internal WeakMap to track which stores are logged stores created by {@link createLoggedStore}, and to access their logger state.
@@ -63,6 +68,7 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
   const logTransactionsScheduler = createLogTransactionsScheduler(options);
 
   const atomsFinalizationRegistry = new FinalizationRegistry<string>((atomId: AtomId) => {
+    if (!loggerState.options.enabled) return;
     onAtomGarbageCollected(loggerState, buildingBlocks, atomId);
   });
 
@@ -75,6 +81,7 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
     atomsFinalizationRegistry,
     promisesResultsMap: new WeakMap(),
     dependenciesMap: new WeakMap(),
+    currentTransactionEventsByAtom: new Map(),
     transactionsDebounceTimeoutId: undefined,
   };
 
@@ -125,12 +132,14 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
 
   const buildingBlocks = getBuildingBlocks(loggedStore);
 
-  trackMounted(storeHooks, loggerState, buildingBlocks);
-  trackUnmounted(storeHooks, loggerState, buildingBlocks);
-  trackDestroyed(storeHooks, loggerState);
-  trackDependencies(storeHooks, loggerState, buildingBlocks);
-  trackValueChanges(storeHooks, loggedStore, loggerState, buildingBlocks);
-  trackPendingPromises(storeHooks, loggerState, buildingBlocks);
+  const loggerHooks = createLoggerHooks(loggerState, buildingBlocks, storeHooks);
+
+  trackMounted(loggerHooks, loggerState, buildingBlocks);
+  trackUnmounted(loggerHooks, loggerState, buildingBlocks);
+  trackDestroyed(loggerHooks, loggerState);
+  trackDependencies(loggerHooks, loggerState, buildingBlocks);
+  trackValueChanges(loggerHooks, loggedStore, loggerState, buildingBlocks);
+  trackPendingPromises(loggerHooks, loggerState, buildingBlocks);
 
   loggedStoreStates.set(loggedStore, loggerState);
 
@@ -167,4 +176,86 @@ export function getLoggedStoreState(store: Store): AtomLoggerStoreState | undefi
 export function getLoggedStoreOptions(store: Store): AtomLoggerOptions | undefined {
   const loggerState = getLoggedStoreState(store);
   return loggerState?.options;
+}
+
+function createLoggerHooks(
+  loggerState: AtomLoggerStoreState,
+  buildingBlocks: Readonly<BuildingBlocks>,
+  storeHooks: ReturnType<typeof initializeStoreHooks>,
+): LoggerHooks {
+  const loggerHooks = {
+    onVisibleAtomCreated: createLoggerHook<[AnyAtom]>(),
+    onAtomRead: createLoggerHook<[AnyAtom, AtomState]>(),
+    onVisibleAtomRead: createLoggerHook<[AnyAtom, AtomState]>(),
+    onVisibleAtomChanged: createLoggerHook<[AnyAtom]>(),
+    onAtomMounted: createLoggerHook<[AnyAtom]>(),
+    onVisibleAtomMounted: createLoggerHook<[AnyAtom]>(),
+    onVisibleAtomUnmounted: createLoggerHook<[AnyAtom]>(),
+  } satisfies LoggerHooks;
+
+  storeHooks.i.add(undefined, (atom) => {
+    if (!loggerState.options.enabled) return;
+
+    if (shouldShowAtom(loggerState, atom)) {
+      loggerHooks.onVisibleAtomCreated.dispatch(atom);
+    }
+  });
+
+  storeHooks.r.add(undefined, (atom) => {
+    if (!loggerState.options.enabled) return;
+
+    const atomStateMap = buildingBlocks[0];
+    const atomState = atomStateMap.get(atom);
+
+    /* v8 ignore next -- storeHooks.r fires only after atomState is set by setAtomStateValueOrPromise -- @preserve */
+    if (!atomState) return;
+
+    if (shouldShowAtom(loggerState, atom)) {
+      loggerHooks.onVisibleAtomRead.dispatch(atom, atomState);
+    }
+
+    loggerHooks.onAtomRead.dispatch(atom, atomState);
+  });
+
+  storeHooks.c.add(undefined, (atom) => {
+    if (!loggerState.options.enabled) return;
+
+    if (shouldShowAtom(loggerState, atom)) {
+      loggerHooks.onVisibleAtomChanged.dispatch(atom);
+    }
+  });
+
+  storeHooks.m.add(undefined, (atom) => {
+    if (!loggerState.options.enabled) return;
+
+    if (shouldShowAtom(loggerState, atom)) {
+      loggerHooks.onVisibleAtomMounted.dispatch(atom);
+    }
+
+    loggerHooks.onAtomMounted.dispatch(atom);
+  });
+
+  storeHooks.u.add(undefined, (atom) => {
+    if (!loggerState.options.enabled) return;
+
+    if (shouldShowAtom(loggerState, atom)) {
+      loggerHooks.onVisibleAtomUnmounted.dispatch(atom);
+    }
+  });
+
+  return loggerHooks;
+}
+
+function createLoggerHook<TArgs extends unknown[]>(): LoggerHook<TArgs> & {
+  dispatch(...args: TArgs): void;
+} {
+  const handlers: ((...args: TArgs) => void)[] = [];
+  return {
+    add(handler: (...args: TArgs) => void) {
+      handlers.push(handler);
+    },
+    dispatch(...args: TArgs) {
+      for (const handler of handlers) handler(...args);
+    },
+  };
 }

@@ -41,7 +41,11 @@ export function startTransaction(
     }
   }
 
-  if (transaction.atom && !shouldShowAtom(loggerState, transaction.atom)) {
+  if (
+    transaction.atom &&
+    typeof transaction.atom !== 'string' &&
+    !shouldShowAtom(loggerState, transaction.atom)
+  ) {
     transaction.atom = undefined;
   }
 

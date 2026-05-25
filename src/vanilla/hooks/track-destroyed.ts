@@ -1,18 +1,11 @@
-import type { INTERNAL_StoreHooks as StoreHooks } from 'jotai/vanilla/internals';
-
+import type { LoggerHooks } from '../types/logger-hooks.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
-import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
  * Track destroyed atoms.
  */
-export function trackDestroyed(
-  storeHooks: Required<StoreHooks>,
-  loggerState: AtomLoggerStoreState,
-) {
-  storeHooks.i.add(undefined, (atom) => {
-    if (shouldShowAtom(loggerState, atom)) {
-      loggerState.atomsFinalizationRegistry.register(atom, atom.toString());
-    }
+export function trackDestroyed(loggerHooks: LoggerHooks, loggerState: AtomLoggerStoreState): void {
+  loggerHooks.onVisibleAtomCreated.add((atom) => {
+    loggerState.atomsFinalizationRegistry.register(atom, atom.toString());
   });
 }

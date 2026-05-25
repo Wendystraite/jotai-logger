@@ -5,7 +5,6 @@ import type { AtomLoggerStoreState } from '../types/store.js';
 import { AtomTransactionTypes, type AtomTransaction } from '../types/transaction.js';
 import { filterAtoms } from '../utils/filter-atoms.js';
 import { shouldSetStateInEvent } from '../utils/should-set-state-in-event.js';
-import { shouldShowAtom } from '../utils/should-show-atom.js';
 import { debounceEndTransaction } from './debounce-end-transaction.js';
 import { endTransaction } from './end-transaction.js';
 import { startTransaction } from './start-transaction.js';
@@ -15,10 +14,6 @@ export function addEventToTransaction(
   buildingBlocks: Readonly<BuildingBlocks>,
   event: AtomEvent,
 ): void {
-  if (!shouldShowAtom(loggerState, event.atom)) {
-    return;
-  }
-
   setStateInEvent(loggerState, buildingBlocks, event);
 
   const transaction = loggerState.currentTransaction;
@@ -38,6 +33,13 @@ export function addEventToTransaction(
 
   // Add the event to the current transaction.
   transaction.events.push(event);
+
+  // Index the event by atom for O(1) lookup.
+  if (typeof event.atom !== 'string') {
+    const atomEvents = loggerState.currentTransactionEventsByAtom.get(event.atom);
+    if (atomEvents) atomEvents.push(event);
+    else loggerState.currentTransactionEventsByAtom.set(event.atom, [event]);
+  }
 
   // Reorder the events in the transaction.
   reversePromiseAbortedAndPending(transaction, event);

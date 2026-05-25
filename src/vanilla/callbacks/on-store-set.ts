@@ -14,6 +14,10 @@ export function onStoreSet<TValue, TArgs extends unknown[], TResult>(
   atom: WritableAtom<TValue, TArgs, TResult>,
   ...args: TArgs
 ) {
+  if (!loggerState.options.enabled) {
+    return parentStoreSet(buildingBlocks, store, atom, ...args);
+  }
+
   const doStartTransaction = !loggerState.isInsideTransaction;
   try {
     const transaction = {

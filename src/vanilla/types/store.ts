@@ -1,6 +1,6 @@
 import type { useStore } from 'jotai';
 
-import type { AnyAtom, AtomId } from './event.js';
+import type { AnyAtom, AtomId, AtomEvent } from './event.js';
 import type { AtomLoggerOptions } from './options.js';
 import type { AtomTransaction } from './transaction.js';
 
@@ -27,6 +27,8 @@ export interface AtomLoggerStoreState {
   promisesResultsMap: WeakMap<PromiseLike<unknown>, unknown>;
   /** Map to track the dependencies of atoms */
   dependenciesMap: WeakMap<AnyAtom, Set<AnyAtom>>;
+  /** Index of the current transaction's events by atom, for O(1) lookup. Reset at the end of each transaction. */
+  currentTransactionEventsByAtom: Map<AnyAtom, AtomEvent[]>;
   /** Timeout id of the current transaction if started independently (not triggered by a store update) */
   transactionsDebounceTimeoutId: ReturnType<typeof setTimeout> | undefined;
   /** Scheduler for logging queued transactions */

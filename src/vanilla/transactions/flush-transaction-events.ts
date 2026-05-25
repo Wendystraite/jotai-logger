@@ -5,6 +5,7 @@ export function flushTransactionEvents(loggerState: AtomLoggerStoreState): void 
   const transaction = loggerState.currentTransaction!;
 
   loggerState.currentTransaction = undefined;
+  loggerState.currentTransactionEventsByAtom.clear();
 
   // If the transaction has no events, we don't need to log it.
   if (transaction.events.length <= 0) {
