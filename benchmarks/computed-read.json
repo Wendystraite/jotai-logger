@@ -1,79 +1,79 @@
 {
   "name": "computed-read",
-  "date": "2026-05-25T13:34:32.562Z",
+  "date": "2026-05-25T15:36:26.487Z",
   "version": null,
   "results": [
     {
       "name": "read chain depth=1",
-      "ops": 142495,
-      "margin": 3.17,
+      "ops": 149966,
+      "margin": 4.04,
       "percentSlower": 0
     },
     {
       "name": "read chain depth=1 [with logger]",
-      "ops": 48053,
-      "margin": 2.54,
-      "percentSlower": 66.28
+      "ops": 51867,
+      "margin": 1.51,
+      "percentSlower": 65.41
     },
     {
       "name": "read chain depth=1 [with console formatter]",
-      "ops": 39692,
-      "margin": 1.51,
-      "percentSlower": 72.14
+      "ops": 38048,
+      "margin": 1.43,
+      "percentSlower": 74.63
     },
     {
       "name": "read chain depth=5",
-      "ops": 66233,
-      "margin": 1.58,
-      "percentSlower": 53.52
+      "ops": 69868,
+      "margin": 1.04,
+      "percentSlower": 53.41
     },
     {
       "name": "read chain depth=5 [with logger]",
-      "ops": 31852,
-      "margin": 1.17,
-      "percentSlower": 77.65
+      "ops": 27888,
+      "margin": 2.65,
+      "percentSlower": 81.4
     },
     {
       "name": "read chain depth=5 [with console formatter]",
-      "ops": 19843,
-      "margin": 1.1,
-      "percentSlower": 86.07
+      "ops": 19335,
+      "margin": 1.37,
+      "percentSlower": 87.11
     },
     {
       "name": "read chain depth=10",
-      "ops": 43770,
-      "margin": 1.13,
-      "percentSlower": 69.28
+      "ops": 41753,
+      "margin": 1.33,
+      "percentSlower": 72.16
     },
     {
       "name": "read chain depth=10 [with logger]",
-      "ops": 22126,
-      "margin": 1.14,
-      "percentSlower": 84.47
+      "ops": 21393,
+      "margin": 1.28,
+      "percentSlower": 85.73
     },
     {
       "name": "read chain depth=10 [with console formatter]",
-      "ops": 13100,
-      "margin": 1.66,
-      "percentSlower": 90.81
+      "ops": 12768,
+      "margin": 1.15,
+      "percentSlower": 91.49
     },
     {
       "name": "read chain depth=50",
-      "ops": 10145,
-      "margin": 1.13,
-      "percentSlower": 92.88
+      "ops": 10443,
+      "margin": 0.93,
+      "percentSlower": 93.04
     },
     {
       "name": "read chain depth=50 [with logger]",
-      "ops": 5939,
-      "margin": 1.78,
-      "percentSlower": 95.83
+      "ops": 5907,
+      "margin": 1.18,
+      "percentSlower": 96.06
     },
     {
       "name": "read chain depth=50 [with console formatter]",
-      "ops": 3347,
-      "margin": 1.32,
-      "percentSlower": 97.65
+      "ops": 3232,
+      "margin": 2.64,
+      "percentSlower": 97.84
     }
   ],
   "fastest": {

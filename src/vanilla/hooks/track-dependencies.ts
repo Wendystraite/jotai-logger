@@ -1,11 +1,12 @@
 import type {
   INTERNAL_BuildingBlocks as BuildingBlocks,
-  INTERNAL_StoreHooks as StoreHooks,
+  INTERNAL_AtomState as AtomState,
 } from 'jotai/vanilla/internals';
 
 import { addEventToTransaction } from '../transactions/add-event-to-transaction.js';
 import type { AnyAtom } from '../types/event.js';
 import { AtomEventTypes } from '../types/event.js';
+import type { LoggerHooks } from '../types/logger-hooks.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
 import { filterAtoms } from '../utils/filter-atoms.js';
 import { shouldShowAtom } from '../utils/should-show-atom.js';
@@ -14,10 +15,10 @@ import { shouldShowAtom } from '../utils/should-show-atom.js';
  * Track dependencies and dependents of atoms.
  */
 export function trackDependencies(
-  storeHooks: Required<StoreHooks>,
+  loggerHooks: LoggerHooks,
   loggerState: AtomLoggerStoreState,
   buildingBlocks: Readonly<BuildingBlocks>,
-) {
+): void {
   // Previous dependencies map to compare against for changes.
   const previousDependenciesMap = new WeakMap<AnyAtom, Set<AnyAtom>>();
 
@@ -25,14 +26,7 @@ export function trackDependencies(
   const dependentsMap = new WeakMap<AnyAtom, Set<AnyAtom>>();
 
   // Track dependencies changes when they are read
-  const onAtomRead = (atom: AnyAtom) => {
-    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
-
-    const atomStateMap = buildingBlocks[0];
-    const atomState = atomStateMap.get(atom);
-    /* v8 ignore next -- storeHooks.r fires only after atomState.v is set by setAtomStateValueOrPromise -- @preserve */
-    if (!atomState) return;
-
+  const onVisibleAtomRead = (atom: AnyAtom, atomState: AtomState) => {
     const previousDependencies = previousDependenciesMap.get(atom);
 
     // First read: compute and store.
@@ -78,8 +72,6 @@ export function trackDependencies(
 
   // Retroactively patch dependents in events:
   const onAtomMounted = (atom: AnyAtom) => {
-    if (!loggerState.options.enabled) return;
-
     // Case 1 : for each dep of the newly mounted atom, patch the dep's own events.
     updateDependentsOfAtomDependenciesInEvents(atom);
     // Case 2 : for the atom itself, when it is a freshly mounted dep of an already-mounted parent.
@@ -130,7 +122,7 @@ export function trackDependencies(
    */
   const updateDependentsInEvents = (atom: AnyAtom, dependents: Set<AnyAtom> | undefined) => {
     const atomEvents = loggerState.currentTransactionEventsByAtom.get(atom);
-    /* v8 ignore next -- Case 1 guards ensure atomEvents is truthy; Case 2 relies on trackMounted registering storeHooks.m before trackDependencies, so mounted event is always added first -- @preserve */
+    /* v8 ignore next -- Case 1 guards ensure atomEvents is truthy; Case 2 relies on mountedHooks running before depsHooks in the combined storeHooks.m handler, so mounted event is always added first -- @preserve */
     if (!atomEvents) return;
 
     for (const event of atomEvents) {
@@ -139,8 +131,8 @@ export function trackDependencies(
     }
   };
 
-  storeHooks.r.add(undefined, onAtomRead);
-  storeHooks.m.add(undefined, onAtomMounted);
+  loggerHooks.onVisibleAtomRead.add(onVisibleAtomRead);
+  loggerHooks.onAtomMounted.add(onAtomMounted);
 }
 
 /**

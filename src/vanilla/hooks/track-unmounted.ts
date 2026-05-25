@@ -1,23 +1,18 @@
-import type {
-  INTERNAL_BuildingBlocks as BuildingBlocks,
-  INTERNAL_StoreHooks as StoreHooks,
-} from 'jotai/vanilla/internals';
+import type { INTERNAL_BuildingBlocks as BuildingBlocks } from 'jotai/vanilla/internals';
 
 import { onAtomUnmounted } from '../callbacks/on-atom-unmounted.js';
+import type { LoggerHooks } from '../types/logger-hooks.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
-import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
  * Track unmounted atoms.
  */
 export function trackUnmounted(
-  storeHooks: Required<StoreHooks>,
+  loggerHooks: LoggerHooks,
   loggerState: AtomLoggerStoreState,
   buildingBlocks: Readonly<BuildingBlocks>,
-) {
-  storeHooks.u.add(undefined, (atom) => {
-    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
-
+): void {
+  loggerHooks.onVisibleAtomUnmounted.add((atom) => {
     onAtomUnmounted(loggerState, buildingBlocks, atom);
   });
 }

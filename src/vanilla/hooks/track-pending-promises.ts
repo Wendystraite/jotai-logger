@@ -1,10 +1,11 @@
 import { INTERNAL_isPromiseLike as isPromiseLike } from 'jotai/vanilla/internals';
 import type {
   INTERNAL_BuildingBlocks as BuildingBlocks,
-  INTERNAL_StoreHooks as StoreHooks,
+  INTERNAL_AtomState as AtomState,
 } from 'jotai/vanilla/internals';
 
 import type { AnyAtom } from '../types/event.js';
+import type { LoggerHooks } from '../types/logger-hooks.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
 import { filterAtoms } from '../utils/filter-atoms.js';
 import { shouldShowAtom } from '../utils/should-show-atom.js';
@@ -13,17 +14,14 @@ import { shouldShowAtom } from '../utils/should-show-atom.js';
  * Tracks pending promises of atoms.
  */
 export function trackPendingPromises(
-  storeHooks: Required<StoreHooks>,
+  loggerHooks: LoggerHooks,
   loggerState: AtomLoggerStoreState,
   buildingBlocks: Readonly<BuildingBlocks>,
-) {
-  const onAtomRead = (atom: AnyAtom) => {
-    if (!loggerState.options.enabled) return;
+): void {
+  const onAtomRead = (_atom: AnyAtom, atomState: AtomState) => {
+    if (!isPromiseLike(atomState.v)) return;
 
     const atomStateMap = buildingBlocks[0];
-    const atomState = atomStateMap.get(atom);
-    if (!atomState || !isPromiseLike(atomState.v)) return;
-
     for (const dependency of atomState.d.keys()) {
       if (!shouldShowAtom(loggerState, dependency)) continue;
       const dependencyAtomState = atomStateMap.get(dependency);
@@ -38,5 +36,5 @@ export function trackPendingPromises(
     }
   };
 
-  storeHooks.r.add(undefined, onAtomRead);
+  loggerHooks.onAtomRead.add(onAtomRead);
 }
