@@ -33,13 +33,23 @@ export function trackDependencies(
     /* v8 ignore next -- storeHooks.r fires only after atomState.v is set by setAtomStateValueOrPromise -- @preserve */
     if (!atomState) return;
 
-    // Update previous and new dependencies maps
+    const previousDependencies = previousDependenciesMap.get(atom);
+
+    // First read: compute and store.
+    if (previousDependencies === undefined) {
+      const newDependencies = filterAtoms(atomState.d.keys(), loggerState);
+      loggerState.dependenciesMap.set(atom, newDependencies);
+      previousDependenciesMap.set(atom, newDependencies);
+      return;
+    }
+
+    // Fast path: skip filterAtoms, map updates, and diff computation when deps are stable.
+    if (areDepsStable(atomState.d, previousDependencies)) return;
+
+    // Deps changed: compute new set and diff.
     const newDependencies = filterAtoms(atomState.d.keys(), loggerState);
     loggerState.dependenciesMap.set(atom, newDependencies);
-
-    const previousDependencies = previousDependenciesMap.get(atom);
     previousDependenciesMap.set(atom, newDependencies);
-    if (previousDependencies === undefined) return;
 
     // Diff previous and new dependencies to find added and removed dependencies.
     const addedDependencies = new Set<AnyAtom>();
@@ -131,4 +141,16 @@ export function trackDependencies(
 
   storeHooks.r.add(undefined, onAtomRead);
   storeHooks.m.add(undefined, onAtomMounted);
+}
+
+/**
+ * Returns true when raw `atomState.d` has the same atoms as the previously-filtered Set.
+ * Note: `atomState.d.size` may exceed `previousDependencies.size` when private atoms are present.
+ */
+function areDepsStable(d: Map<AnyAtom, unknown>, previousDependencies: Set<AnyAtom>): boolean {
+  if (d.size !== previousDependencies.size) return false;
+  for (const dep of d.keys()) {
+    if (!previousDependencies.has(dep)) return false;
+  }
+  return true;
 }

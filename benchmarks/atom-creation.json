@@ -1,37 +1,37 @@
 {
   "name": "atom-creation",
-  "date": "2026-05-25T12:49:48.017Z",
+  "date": "2026-05-25T13:33:26.382Z",
   "version": null,
   "results": [
     {
       "name": "create 10k primitive atoms",
-      "ops": 4857,
-      "margin": 3.3,
-      "percentSlower": 3.25
+      "ops": 4772,
+      "margin": 3.66,
+      "percentSlower": 8.93
     },
     {
       "name": "create 10k derived atoms",
-      "ops": 5020,
-      "margin": 1.89,
+      "ops": 5240,
+      "margin": 0.77,
       "percentSlower": 0
     },
     {
       "name": "set 10k atoms in store",
-      "ops": 73,
-      "margin": 2.35,
-      "percentSlower": 98.55
+      "ops": 74,
+      "margin": 1.27,
+      "percentSlower": 98.59
     },
     {
       "name": "set 10k atoms in store [with logger]",
-      "ops": 38,
-      "margin": 1.61,
-      "percentSlower": 99.24
+      "ops": 37,
+      "margin": 2.73,
+      "percentSlower": 99.29
     },
     {
       "name": "set 10k atoms in store [with console formatter]",
-      "ops": 18,
-      "margin": 1.71,
-      "percentSlower": 99.64
+      "ops": 16,
+      "margin": 2.24,
+      "percentSlower": 99.69
     }
   ],
   "fastest": {
