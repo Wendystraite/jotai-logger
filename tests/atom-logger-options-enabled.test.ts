@@ -94,6 +94,9 @@ describe('options.enabled', () => {
 
     const testAtom = atom(42);
     store.get(testAtom);
+    const unsub = store.sub(testAtom, () => {});
+    store.set(testAtom, 43);
+    unsub();
 
     vi.runAllTimers();
 
@@ -125,6 +128,8 @@ describe('options.enabled', () => {
 
     store.get(testAtom);
     store.set(testAtom, 43);
+    const unsub = store.sub(testAtom, () => {});
+    unsub();
     vi.runAllTimers();
 
     expect(consoleMock.log.mock.calls).toEqual([]);

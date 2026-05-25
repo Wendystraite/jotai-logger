@@ -5,6 +5,7 @@ import type {
 
 import { onAtomUnmounted } from '../callbacks/on-atom-unmounted.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
+import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
  * Track unmounted atoms.
@@ -15,6 +16,8 @@ export function trackUnmounted(
   buildingBlocks: Readonly<BuildingBlocks>,
 ) {
   storeHooks.u.add(undefined, (atom) => {
+    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
+
     onAtomUnmounted(loggerState, buildingBlocks, atom);
   });
 }

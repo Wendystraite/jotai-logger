@@ -11,8 +11,8 @@ export function trackDestroyed(
   loggerState: AtomLoggerStoreState,
 ) {
   storeHooks.i.add(undefined, (atom) => {
-    if (shouldShowAtom(loggerState, atom)) {
-      loggerState.atomsFinalizationRegistry.register(atom, atom.toString());
-    }
+    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
+
+    loggerState.atomsFinalizationRegistry.register(atom, atom.toString());
   });
 }

@@ -13,6 +13,10 @@ export function onStoreGet<TValue>(
   loggerState: AtomLoggerStoreState,
   atom: Atom<TValue>,
 ): TValue {
+  if (!loggerState.options.enabled) {
+    return parentStoreGet(buildingBlocks, store, atom);
+  }
+
   const doStartTransaction = !loggerState.isInsideTransaction;
   try {
     if (doStartTransaction) {

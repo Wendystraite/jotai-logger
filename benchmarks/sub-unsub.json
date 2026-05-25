@@ -1,61 +1,61 @@
 {
   "name": "sub-unsub",
-  "date": "2026-05-25T11:48:55.052Z",
+  "date": "2026-05-25T12:54:45.961Z",
   "version": null,
   "results": [
     {
       "name": "sub/unsub 100 atoms",
-      "ops": 4735,
-      "margin": 1.42,
+      "ops": 4738,
+      "margin": 1.66,
       "percentSlower": 0
     },
     {
       "name": "sub/unsub 100 atoms [with logger]",
-      "ops": 2210,
-      "margin": 1.62,
-      "percentSlower": 53.33
+      "ops": 2168,
+      "margin": 1.41,
+      "percentSlower": 54.24
     },
     {
       "name": "sub/unsub 100 atoms [with console formatter]",
-      "ops": 979,
+      "ops": 1003,
       "margin": 1.69,
-      "percentSlower": 79.32
+      "percentSlower": 78.83
     },
     {
       "name": "sub/unsub 500 atoms",
-      "ops": 969,
-      "margin": 1.92,
-      "percentSlower": 79.54
+      "ops": 982,
+      "margin": 1.31,
+      "percentSlower": 79.27
     },
     {
       "name": "sub/unsub 500 atoms [with logger]",
-      "ops": 461,
-      "margin": 1.31,
-      "percentSlower": 90.26
+      "ops": 441,
+      "margin": 1.83,
+      "percentSlower": 90.69
     },
     {
       "name": "sub/unsub 500 atoms [with console formatter]",
-      "ops": 203,
-      "margin": 1.48,
-      "percentSlower": 95.71
+      "ops": 197,
+      "margin": 2.53,
+      "percentSlower": 95.84
     },
     {
       "name": "sub/unsub 1000 atoms",
-      "ops": 474,
-      "margin": 2.66,
-      "percentSlower": 89.99
+      "ops": 485,
+      "margin": 1.41,
+      "percentSlower": 89.76
     },
     {
       "name": "sub/unsub 1000 atoms [with logger]",
-      "ops": 230,
-      "margin": 1.49,
-      "percentSlower": 95.14
+      "ops": 218,
+      "margin": 1.78,
+      "percentSlower": 95.4
     },
     {
       "name": "sub/unsub 1000 atoms [with console formatter]",
-      "ops": 108,
-      "margin": 1.39,
-      "percentSlower": 97.72
+      "ops": 103,
+      "margin": 1.46,
+      "percentSlower": 97.83
     }
   ],
   "fastest": {

@@ -1,79 +1,79 @@
 {
   "name": "derived-chain",
-  "date": "2026-05-25T11:46:09.417Z",
+  "date": "2026-05-25T12:52:00.139Z",
   "version": null,
   "results": [
     {
       "name": "depth=10",
-      "ops": 21288,
-      "margin": 1.85,
+      "ops": 22912,
+      "margin": 1.7,
       "percentSlower": 0
     },
     {
       "name": "depth=10 [with logger]",
-      "ops": 11838,
-      "margin": 2.65,
-      "percentSlower": 44.39
+      "ops": 11087,
+      "margin": 3.34,
+      "percentSlower": 51.61
     },
     {
       "name": "depth=10 [with console formatter]",
-      "ops": 6633,
-      "margin": 1.78,
-      "percentSlower": 68.84
+      "ops": 6603,
+      "margin": 2.13,
+      "percentSlower": 71.18
     },
     {
       "name": "depth=50",
-      "ops": 5008,
-      "margin": 1.44,
-      "percentSlower": 76.48
+      "ops": 4935,
+      "margin": 1.8,
+      "percentSlower": 78.46
     },
     {
       "name": "depth=50 [with logger]",
-      "ops": 3117,
-      "margin": 1.41,
-      "percentSlower": 85.36
+      "ops": 3023,
+      "margin": 2.2,
+      "percentSlower": 86.81
     },
     {
       "name": "depth=50 [with console formatter]",
-      "ops": 1643,
-      "margin": 2.07,
-      "percentSlower": 92.28
+      "ops": 1550,
+      "margin": 2.52,
+      "percentSlower": 93.23
     },
     {
       "name": "depth=100",
-      "ops": 2474,
-      "margin": 2.71,
-      "percentSlower": 88.38
+      "ops": 2556,
+      "margin": 1.23,
+      "percentSlower": 88.84
     },
     {
       "name": "depth=100 [with logger]",
-      "ops": 1646,
-      "margin": 1.7,
-      "percentSlower": 92.27
+      "ops": 1636,
+      "margin": 1.33,
+      "percentSlower": 92.86
     },
     {
       "name": "depth=100 [with console formatter]",
-      "ops": 899,
-      "margin": 1.32,
-      "percentSlower": 95.78
+      "ops": 874,
+      "margin": 1.3,
+      "percentSlower": 96.19
     },
     {
       "name": "depth=200",
-      "ops": 1267,
-      "margin": 1.44,
-      "percentSlower": 94.05
+      "ops": 1319,
+      "margin": 1.26,
+      "percentSlower": 94.24
     },
     {
       "name": "depth=200 [with logger]",
-      "ops": 802,
-      "margin": 1.57,
-      "percentSlower": 96.23
+      "ops": 838,
+      "margin": 1.55,
+      "percentSlower": 96.34
     },
     {
       "name": "depth=200 [with console formatter]",
-      "ops": 449,
-      "margin": 1.67,
-      "percentSlower": 97.89
+      "ops": 444,
+      "margin": 1.49,
+      "percentSlower": 98.06
     }
   ],
   "fastest": {

@@ -6,6 +6,7 @@ import type {
 import { onAtomValueChanged } from '../callbacks/on-atom-value-changed.js';
 import type { AnyAtom } from '../types/event.js';
 import type { Store, AtomLoggerStoreState } from '../types/store.js';
+import { shouldShowAtom } from '../utils/should-show-atom.js';
 
 /**
  * Track atom value initialization and changes.
@@ -20,6 +21,8 @@ export function trackValueChanges(
 
   /** Emit the initialized event when the atom first gets a value (via first read). */
   const onAtomRead = (atom: AnyAtom) => {
+    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
+
     if (previousAtomValues.has(atom)) return;
 
     const atomStateMap = buildingBlocks[0];
@@ -38,6 +41,8 @@ export function trackValueChanges(
 
   /** Emit changed (or initialized for write-before-read) when storeHooks.c fires. */
   const onAtomChanged = (atom: AnyAtom) => {
+    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
+
     const atomStateMap = buildingBlocks[0];
     const atomState = atomStateMap.get(atom);
 

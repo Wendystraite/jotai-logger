@@ -14,6 +14,10 @@ export function onStoreSub(
   atom: AnyAtom,
   listener: () => void,
 ): () => void {
+  if (!loggerState.options.enabled) {
+    return parentStoreSub(buildingBlocks, store, atom, listener);
+  }
+
   const doStartTransaction = !loggerState.isInsideTransaction;
   try {
     if (doStartTransaction) {

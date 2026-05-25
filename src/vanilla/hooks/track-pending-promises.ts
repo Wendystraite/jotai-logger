@@ -18,6 +18,8 @@ export function trackPendingPromises(
   buildingBlocks: Readonly<BuildingBlocks>,
 ) {
   const onAtomRead = (atom: AnyAtom) => {
+    if (!loggerState.options.enabled) return;
+
     const atomStateMap = buildingBlocks[0];
     const atomState = atomStateMap.get(atom);
     if (!atomState || !isPromiseLike(atomState.v)) return;

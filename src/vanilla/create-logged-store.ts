@@ -63,6 +63,7 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
   const logTransactionsScheduler = createLogTransactionsScheduler(options);
 
   const atomsFinalizationRegistry = new FinalizationRegistry<string>((atomId: AtomId) => {
+    if (!loggerState.options.enabled) return;
     onAtomGarbageCollected(loggerState, buildingBlocks, atomId);
   });
 

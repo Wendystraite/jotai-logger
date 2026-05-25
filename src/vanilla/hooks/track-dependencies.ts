@@ -26,7 +26,7 @@ export function trackDependencies(
 
   // Track dependencies changes when they are read
   const onAtomRead = (atom: AnyAtom) => {
-    if (!shouldShowAtom(loggerState, atom)) return;
+    if (!loggerState.options.enabled || !shouldShowAtom(loggerState, atom)) return;
 
     const atomStateMap = buildingBlocks[0];
     const atomState = atomStateMap.get(atom);
@@ -68,6 +68,8 @@ export function trackDependencies(
 
   // Retroactively patch dependents in events:
   const onAtomMounted = (atom: AnyAtom) => {
+    if (!loggerState.options.enabled) return;
+
     // Case 1 : for each dep of the newly mounted atom, patch the dep's own events.
     updateDependentsOfAtomDependenciesInEvents(atom);
     // Case 2 : for the atom itself, when it is a freshly mounted dep of an already-mounted parent.

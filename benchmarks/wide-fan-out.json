@@ -1,61 +1,61 @@
 {
   "name": "wide-fan-out",
-  "date": "2026-05-25T11:48:05.376Z",
+  "date": "2026-05-25T12:53:56.156Z",
   "version": null,
   "results": [
     {
       "name": "1→100 derived",
-      "ops": 2413,
-      "margin": 1.95,
+      "ops": 2251,
+      "margin": 1.5,
       "percentSlower": 0
     },
     {
       "name": "1→100 derived [with logger]",
-      "ops": 1310,
-      "margin": 1.27,
-      "percentSlower": 45.71
+      "ops": 1272,
+      "margin": 1.5,
+      "percentSlower": 43.49
     },
     {
       "name": "1→100 derived [with console formatter]",
-      "ops": 618,
-      "margin": 1.21,
-      "percentSlower": 74.39
+      "ops": 583,
+      "margin": 2.13,
+      "percentSlower": 74.1
     },
     {
       "name": "1→500 derived",
-      "ops": 471,
-      "margin": 1.42,
-      "percentSlower": 80.48
+      "ops": 450,
+      "margin": 1.44,
+      "percentSlower": 80.01
     },
     {
       "name": "1→500 derived [with logger]",
-      "ops": 279,
-      "margin": 1.47,
-      "percentSlower": 88.44
+      "ops": 267,
+      "margin": 1.46,
+      "percentSlower": 88.14
     },
     {
       "name": "1→500 derived [with console formatter]",
-      "ops": 130,
-      "margin": 1.3,
-      "percentSlower": 94.61
+      "ops": 121,
+      "margin": 1.43,
+      "percentSlower": 94.62
     },
     {
       "name": "1→1000 derived",
-      "ops": 238,
-      "margin": 1.3,
+      "ops": 222,
+      "margin": 1.9,
       "percentSlower": 90.14
     },
     {
       "name": "1→1000 derived [with logger]",
-      "ops": 135,
-      "margin": 1.37,
-      "percentSlower": 94.41
+      "ops": 130,
+      "margin": 1.59,
+      "percentSlower": 94.22
     },
     {
       "name": "1→1000 derived [with console formatter]",
-      "ops": 62,
-      "margin": 2.09,
-      "percentSlower": 97.43
+      "ops": 60,
+      "margin": 1.87,
+      "percentSlower": 97.33
     }
   ],
   "fastest": {

@@ -1,84 +1,84 @@
 {
   "name": "subscribe-write",
-  "date": "2026-05-25T11:54:27.670Z",
+  "date": "2026-05-25T13:00:18.042Z",
   "version": null,
   "results": [
     {
       "name": "atoms=100",
-      "ops": 1086422,
-      "margin": 4.76,
-      "percentSlower": 9.41
-    },
-    {
-      "name": "atoms=100 [with logger]",
-      "ops": 633292,
-      "margin": 4.29,
-      "percentSlower": 47.19
-    },
-    {
-      "name": "atoms=100 [with console formatter]",
-      "ops": 194377,
-      "margin": 4.39,
-      "percentSlower": 83.79
-    },
-    {
-      "name": "atoms=1000",
-      "ops": 1084109,
-      "margin": 5.77,
-      "percentSlower": 9.6
-    },
-    {
-      "name": "atoms=1000 [with logger]",
-      "ops": 598697,
-      "margin": 4.43,
-      "percentSlower": 50.08
-    },
-    {
-      "name": "atoms=1000 [with console formatter]",
-      "ops": 202279,
-      "margin": 4.37,
-      "percentSlower": 83.13
-    },
-    {
-      "name": "atoms=10000",
-      "ops": 1132319,
-      "margin": 3.97,
-      "percentSlower": 5.58
-    },
-    {
-      "name": "atoms=10000 [with logger]",
-      "ops": 624387,
-      "margin": 5.16,
-      "percentSlower": 47.94
-    },
-    {
-      "name": "atoms=10000 [with console formatter]",
-      "ops": 201484,
-      "margin": 3.09,
-      "percentSlower": 83.2
-    },
-    {
-      "name": "atoms=100000",
-      "ops": 1199249,
-      "margin": 3.65,
+      "ops": 1097050,
+      "margin": 5.1,
       "percentSlower": 0
     },
     {
+      "name": "atoms=100 [with logger]",
+      "ops": 551574,
+      "margin": 5.93,
+      "percentSlower": 49.72
+    },
+    {
+      "name": "atoms=100 [with console formatter]",
+      "ops": 194768,
+      "margin": 4.29,
+      "percentSlower": 82.25
+    },
+    {
+      "name": "atoms=1000",
+      "ops": 1081559,
+      "margin": 4.87,
+      "percentSlower": 1.41
+    },
+    {
+      "name": "atoms=1000 [with logger]",
+      "ops": 615872,
+      "margin": 4.32,
+      "percentSlower": 43.86
+    },
+    {
+      "name": "atoms=1000 [with console formatter]",
+      "ops": 190049,
+      "margin": 3.78,
+      "percentSlower": 82.68
+    },
+    {
+      "name": "atoms=10000",
+      "ops": 1093145,
+      "margin": 4.36,
+      "percentSlower": 0.36
+    },
+    {
+      "name": "atoms=10000 [with logger]",
+      "ops": 580319,
+      "margin": 5.4,
+      "percentSlower": 47.1
+    },
+    {
+      "name": "atoms=10000 [with console formatter]",
+      "ops": 191240,
+      "margin": 1.6,
+      "percentSlower": 82.57
+    },
+    {
+      "name": "atoms=100000",
+      "ops": 986246,
+      "margin": 5.96,
+      "percentSlower": 10.1
+    },
+    {
       "name": "atoms=100000 [with logger]",
-      "ops": 572367,
-      "margin": 4.22,
-      "percentSlower": 52.27
+      "ops": 570288,
+      "margin": 4.6,
+      "percentSlower": 48.02
     },
     {
       "name": "atoms=100000 [with console formatter]",
-      "ops": 168472,
-      "margin": 5.66,
-      "percentSlower": 85.95
+      "ops": 188866,
+      "margin": 3.18,
+      "percentSlower": 82.78
     }
   ],
   "fastest": {
-    "name": "atoms=100000",
-    "index": 9
+    "name": "atoms=100",
+    "index": 0
   },
   "slowest": {
     "name": "atoms=100000 [with console formatter]",
