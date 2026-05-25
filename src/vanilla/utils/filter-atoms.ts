@@ -1,5 +1,6 @@
 import type { AnyAtom } from '../types/event.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
+import { shouldFilterAtoms } from './should-filter-atoms.js';
 import { shouldShowAtom } from './should-show-atom.js';
 
 export function filterAtoms(
@@ -18,6 +19,9 @@ export function filterAtoms(
 ): Set<AnyAtom> | undefined {
   if (!atoms || ('size' in atoms && atoms.size === 0)) {
     return undefined;
+  }
+  if (!shouldFilterAtoms(loggerState)) {
+    return new Set(atoms);
   }
   const result = new Set<AnyAtom>();
   for (const atom of atoms) {

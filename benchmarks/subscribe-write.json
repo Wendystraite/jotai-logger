@@ -1,79 +1,79 @@
 {
   "name": "subscribe-write",
-  "date": "2026-05-25T11:31:03.759Z",
+  "date": "2026-05-25T11:54:27.670Z",
   "version": null,
   "results": [
     {
       "name": "atoms=100",
-      "ops": 1066625,
-      "margin": 4.91,
-      "percentSlower": 2.63
+      "ops": 1086422,
+      "margin": 4.76,
+      "percentSlower": 9.41
     },
     {
       "name": "atoms=100 [with logger]",
-      "ops": 600538,
-      "margin": 5.18,
-      "percentSlower": 45.18
+      "ops": 633292,
+      "margin": 4.29,
+      "percentSlower": 47.19
     },
     {
       "name": "atoms=100 [with console formatter]",
-      "ops": 182261,
-      "margin": 5.29,
-      "percentSlower": 83.36
+      "ops": 194377,
+      "margin": 4.39,
+      "percentSlower": 83.79
     },
     {
       "name": "atoms=1000",
-      "ops": 1017338,
-      "margin": 4.11,
-      "percentSlower": 7.13
+      "ops": 1084109,
+      "margin": 5.77,
+      "percentSlower": 9.6
     },
     {
       "name": "atoms=1000 [with logger]",
-      "ops": 534639,
-      "margin": 5.32,
-      "percentSlower": 51.19
+      "ops": 598697,
+      "margin": 4.43,
+      "percentSlower": 50.08
     },
     {
       "name": "atoms=1000 [with console formatter]",
-      "ops": 188660,
-      "margin": 1.33,
-      "percentSlower": 82.78
+      "ops": 202279,
+      "margin": 4.37,
+      "percentSlower": 83.13
     },
     {
       "name": "atoms=10000",
-      "ops": 956021,
-      "margin": 5.43,
-      "percentSlower": 12.72
+      "ops": 1132319,
+      "margin": 3.97,
+      "percentSlower": 5.58
     },
     {
       "name": "atoms=10000 [with logger]",
-      "ops": 559584,
-      "margin": 4.67,
-      "percentSlower": 48.92
+      "ops": 624387,
+      "margin": 5.16,
+      "percentSlower": 47.94
     },
     {
       "name": "atoms=10000 [with console formatter]",
-      "ops": 187935,
-      "margin": 1.74,
-      "percentSlower": 82.84
+      "ops": 201484,
+      "margin": 3.09,
+      "percentSlower": 83.2
     },
     {
       "name": "atoms=100000",
-      "ops": 1095400,
-      "margin": 5.41,
+      "ops": 1199249,
+      "margin": 3.65,
       "percentSlower": 0
     },
     {
       "name": "atoms=100000 [with logger]",
-      "ops": 563750,
-      "margin": 4.79,
-      "percentSlower": 48.53
+      "ops": 572367,
+      "margin": 4.22,
+      "percentSlower": 52.27
     },
     {
       "name": "atoms=100000 [with console formatter]",
-      "ops": 180819,
-      "margin": 4.82,
-      "percentSlower": 83.49
+      "ops": 168472,
+      "margin": 5.66,
+      "percentSlower": 85.95
     }
   ],
   "fastest": {
