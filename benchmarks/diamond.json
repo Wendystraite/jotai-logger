@@ -1,79 +1,79 @@
 {
   "name": "diamond",
-  "date": "2026-05-24T19:48:53.350Z",
+  "date": "2026-05-25T11:23:52.224Z",
   "version": null,
   "results": [
     {
       "name": "base→10 mid→leaf",
-      "ops": 18583,
-      "margin": 1.22,
+      "ops": 17005,
+      "margin": 1.49,
       "percentSlower": 0
     },
     {
       "name": "base→10 mid→leaf [with logger]",
-      "ops": 10361,
-      "margin": 1.25,
-      "percentSlower": 44.24
+      "ops": 9767,
+      "margin": 1.67,
+      "percentSlower": 42.56
     },
     {
       "name": "base→10 mid→leaf [with console formatter]",
-      "ops": 5952,
-      "margin": 1.17,
-      "percentSlower": 67.97
+      "ops": 5845,
+      "margin": 1.44,
+      "percentSlower": 65.63
     },
     {
       "name": "base→50 mid→leaf",
-      "ops": 4354,
-      "margin": 1.11,
-      "percentSlower": 76.57
+      "ops": 4188,
+      "margin": 1.27,
+      "percentSlower": 75.37
     },
     {
       "name": "base→50 mid→leaf [with logger]",
-      "ops": 2439,
-      "margin": 0.93,
-      "percentSlower": 86.88
+      "ops": 2287,
+      "margin": 1.21,
+      "percentSlower": 86.55
     },
     {
       "name": "base→50 mid→leaf [with console formatter]",
-      "ops": 1428,
-      "margin": 1.41,
-      "percentSlower": 92.32
+      "ops": 1404,
+      "margin": 1.25,
+      "percentSlower": 91.74
     },
     {
       "name": "base→100 mid→leaf",
-      "ops": 2221,
-      "margin": 1.6,
-      "percentSlower": 88.05
+      "ops": 2127,
+      "margin": 1.61,
+      "percentSlower": 87.49
     },
     {
       "name": "base→100 mid→leaf [with logger]",
-      "ops": 1175,
-      "margin": 1.52,
-      "percentSlower": 93.68
+      "ops": 1080,
+      "margin": 1.29,
+      "percentSlower": 93.65
     },
     {
       "name": "base→100 mid→leaf [with console formatter]",
-      "ops": 733,
-      "margin": 0.98,
-      "percentSlower": 96.06
+      "ops": 681,
+      "margin": 1.12,
+      "percentSlower": 96
     },
     {
       "name": "base→200 mid→leaf",
-      "ops": 1176,
-      "margin": 1.4,
-      "percentSlower": 93.67
+      "ops": 1135,
+      "margin": 1.12,
+      "percentSlower": 93.33
     },
     {
       "name": "base→200 mid→leaf [with logger]",
-      "ops": 533,
-      "margin": 0.87,
-      "percentSlower": 97.13
+      "ops": 464,
+      "margin": 1.17,
+      "percentSlower": 97.27
     },
     {
       "name": "base→200 mid→leaf [with console formatter]",
-      "ops": 350,
-      "margin": 0.84,
-      "percentSlower": 98.12
+      "ops": 302,
+      "margin": 1.3,
+      "percentSlower": 98.22
     }
   ],
   "fastest": {

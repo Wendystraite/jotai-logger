@@ -1,159 +1,159 @@
 {
   "name": "store-size-scaling",
-  "date": "2026-05-24T19:54:11.736Z",
+  "date": "2026-05-25T11:29:12.094Z",
   "version": null,
   "results": [
     {
       "name": "read atoms=100",
-      "ops": 9684939,
-      "margin": 0.82,
-      "percentSlower": 0.05
+      "ops": 8912774,
+      "margin": 0.9,
+      "percentSlower": 1.32
     },
     {
       "name": "read atoms=1000",
-      "ops": 9689662,
-      "margin": 0.87,
-      "percentSlower": 0
+      "ops": 8989423,
+      "margin": 0.9,
+      "percentSlower": 0.47
     },
     {
       "name": "read atoms=10000",
-      "ops": 9577363,
-      "margin": 0.79,
-      "percentSlower": 1.16
+      "ops": 9031916,
+      "margin": 0.88,
+      "percentSlower": 0
     },
     {
       "name": "read atoms=100000",
-      "ops": 9670291,
-      "margin": 0.89,
-      "percentSlower": 0.2
+      "ops": 8743879,
+      "margin": 1.16,
+      "percentSlower": 3.19
     },
     {
       "name": "read atoms=100 [with logger]",
-      "ops": 4241707,
-      "margin": 0.83,
-      "percentSlower": 56.22
+      "ops": 3081734,
+      "margin": 4.3,
+      "percentSlower": 65.88
     },
     {
       "name": "read atoms=1000 [with logger]",
-      "ops": 4168377,
-      "margin": 0.81,
-      "percentSlower": 56.98
+      "ops": 2722684,
+      "margin": 4.3,
+      "percentSlower": 69.85
     },
     {
       "name": "read atoms=10000 [with logger]",
-      "ops": 4190526,
-      "margin": 0.8,
-      "percentSlower": 56.75
+      "ops": 2877079,
+      "margin": 3.61,
+      "percentSlower": 68.15
     },
     {
       "name": "read atoms=100000 [with logger]",
-      "ops": 4168182,
-      "margin": 0.84,
-      "percentSlower": 56.98
+      "ops": 2905606,
+      "margin": 4.44,
+      "percentSlower": 67.83
     },
     {
       "name": "read atoms=100 [with console formatter]",
-      "ops": 4210333,
-      "margin": 1.15,
-      "percentSlower": 56.55
+      "ops": 3105783,
+      "margin": 3.93,
+      "percentSlower": 65.61
     },
     {
       "name": "read atoms=1000 [with console formatter]",
-      "ops": 4138688,
-      "margin": 0.89,
-      "percentSlower": 57.29
+      "ops": 3000391,
+      "margin": 3.92,
+      "percentSlower": 66.78
     },
     {
       "name": "read atoms=10000 [with console formatter]",
-      "ops": 4147342,
-      "margin": 0.75,
-      "percentSlower": 57.2
+      "ops": 2828672,
+      "margin": 3.71,
+      "percentSlower": 68.68
     },
     {
       "name": "read atoms=100000 [with console formatter]",
-      "ops": 4133737,
-      "margin": 0.7,
-      "percentSlower": 57.34
+      "ops": 2949911,
+      "margin": 3.91,
+      "percentSlower": 67.34
     },
     {
       "name": "write atoms=100",
-      "ops": 1104348,
-      "margin": 3.11,
-      "percentSlower": 88.6
+      "ops": 1059733,
+      "margin": 4.39,
+      "percentSlower": 88.27
     },
     {
       "name": "write atoms=1000",
-      "ops": 1105169,
-      "margin": 2.71,
-      "percentSlower": 88.59
+      "ops": 1065514,
+      "margin": 3.6,
+      "percentSlower": 88.2
     },
     {
       "name": "write atoms=10000",
-      "ops": 1110569,
-      "margin": 2.81,
-      "percentSlower": 88.54
+      "ops": 997648,
+      "margin": 4.11,
+      "percentSlower": 88.95
     },
     {
       "name": "write atoms=100000",
-      "ops": 1097874,
-      "margin": 2.91,
-      "percentSlower": 88.67
+      "ops": 911611,
+      "margin": 3.89,
+      "percentSlower": 89.91
     },
     {
       "name": "write atoms=100 [with logger]",
-      "ops": 616583,
-      "margin": 3.52,
-      "percentSlower": 93.64
+      "ops": 569192,
+      "margin": 3.98,
+      "percentSlower": 93.7
     },
     {
       "name": "write atoms=1000 [with logger]",
-      "ops": 650476,
-      "margin": 2.99,
-      "percentSlower": 93.29
+      "ops": 560764,
+      "margin": 3.68,
+      "percentSlower": 93.79
     },
     {
       "name": "write atoms=10000 [with logger]",
-      "ops": 657931,
-      "margin": 2.61,
-      "percentSlower": 93.21
+      "ops": 603407,
+      "margin": 4.01,
+      "percentSlower": 93.32
     },
     {
       "name": "write atoms=100000 [with logger]",
-      "ops": 650342,
-      "margin": 2.93,
-      "percentSlower": 93.29
+      "ops": 601457,
+      "margin": 4.35,
+      "percentSlower": 93.34
     },
     {
       "name": "write atoms=100 [with console formatter]",
-      "ops": 230228,
-      "margin": 1.63,
-      "percentSlower": 97.62
+      "ops": 212625,
+      "margin": 2.02,
+      "percentSlower": 97.65
     },
     {
       "name": "write atoms=1000 [with console formatter]",
-      "ops": 221161,
-      "margin": 1.4,
-      "percentSlower": 97.72
+      "ops": 208110,
+      "margin": 1.94,
+      "percentSlower": 97.7
     },
     {
       "name": "write atoms=10000 [with console formatter]",
-      "ops": 225284,
-      "margin": 1.57,
-      "percentSlower": 97.68
+      "ops": 207456,
+      "margin": 2.29,
+      "percentSlower": 97.7
     },
     {
       "name": "write atoms=100000 [with console formatter]",
-      "ops": 225741,
-      "margin": 1.39,
-      "percentSlower": 97.67
+      "ops": 208221,
+      "margin": 2.33,
+      "percentSlower": 97.69
     }
   ],
   "fastest": {
-    "name": "read atoms=1000",
-    "index": 1
+    "name": "read atoms=10000",
+    "index": 2
   },
   "slowest": {
-    "name": "write atoms=1000 [with console formatter]",
-    "index": 21
+    "name": "write atoms=10000 [with console formatter]",
+    "index": 22
   }
 }

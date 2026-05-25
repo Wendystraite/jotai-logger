@@ -3,10 +3,20 @@ import type { AtomLoggerStoreState } from '../types/store.js';
 import { shouldShowAtom } from './should-show-atom.js';
 
 export function filterAtoms(
-  atoms: Set<AnyAtom> | undefined,
+  atoms: Iterable<AnyAtom>,
+  loggerState: AtomLoggerStoreState,
+): Set<AnyAtom>;
+
+export function filterAtoms(
+  atoms: Iterable<AnyAtom> | Set<AnyAtom> | undefined,
+  loggerState: AtomLoggerStoreState,
+): Set<AnyAtom> | undefined;
+
+export function filterAtoms(
+  atoms: Iterable<AnyAtom> | Set<AnyAtom> | undefined,
   loggerState: AtomLoggerStoreState,
 ): Set<AnyAtom> | undefined {
-  if (!atoms?.size) {
+  if (!atoms || ('size' in atoms && atoms.size === 0)) {
     return undefined;
   }
   const result = new Set<AnyAtom>();

@@ -34,12 +34,7 @@ export function trackDependencies(
     if (!atomState) return;
 
     // Update previous and new dependencies maps
-    const newDependencies = new Set<AnyAtom>();
-    for (const dependency of atomState.d.keys()) {
-      if (shouldShowAtom(loggerState, dependency)) {
-        newDependencies.add(dependency);
-      }
-    }
+    const newDependencies = filterAtoms(atomState.d.keys(), loggerState);
     loggerState.dependenciesMap.set(atom, newDependencies);
 
     const previousDependencies = previousDependenciesMap.get(atom);
