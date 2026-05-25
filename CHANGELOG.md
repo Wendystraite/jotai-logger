@@ -1,5 +1,70 @@
 # jotai-logger
 
+## 5.1.1
+
+### Patch Changes
+
+- 3a01f7d: perf: skip dep tracking allocations when dependencies are stable
+
+  In `onAtomRead`, 3 Sets were allocated on every atom read even when deps
+  hadn't changed: `filterAtoms()` result + `addedDependencies` + `removedDependencies`.
+
+  Extract `areDepsStable()` which checks `atomState.d` vs `previousDependencies`
+  with an O(1) size comparison then an O(n) element check.
+  If deps are stable, return immediately before any `filterAtoms` call.
+
+  Some scenarios show +1% to +5% improvement.
+
+- 37b4a31: perf: use filterAtoms for dep building in trackDependencies
+
+  Replace the manual `shouldShowAtom` loop over `atomState.d.keys()`
+  with `filterAtoms()`, and add an `Iterable<AnyAtom>` overload to avoid an
+  intermediate `Set` allocation. Gain between 1-6% in benchmarks.
+
+- d289038: perf: push enabled/shouldShowAtom checks to the outermost call sites
+
+  Move the check if the logger is enabled to the top of onStoreGet/Set/Sub so
+  that a disabled logger immediately delegates to the parent store, bypassing
+  all transaction and hook machinery.
+
+  Move shouldShowAtom checks to hook entry points (trackMounted,
+  trackUnmounted, trackValueChanges, trackDestroyed) so that private
+  atoms are filtered before any callback is invoked rather than inside
+  callback chains.
+
+  Simplify shouldShowAtom to handle only atom visibility (debugPrivate
+  and the shouldShowAtom callback); enabled and string-atom handling are
+  now the responsibility of call sites.
+
+  Standard benchmarks are neutral (changes save 1-2 property accesses
+  per event). Main benefit is when the logger is disabled : get/set/sub
+  become near-zero-overhead passthroughs.
+
+- dd1117c: perf: add per-transaction atom events Map index for O(1) lookup
+
+  Replace O(n) linear scans of transaction events in dependencies and promises tracking with a Map index built incrementally as events are added and reset at the end of each transaction.
+
+  Some scenarios show +16% to +32% improvement. All other scenarios are neutral or slightly faster. No regressions.
+
+- d6e1ac6: perf: skip filterAtoms loop when all atoms are guaranteed visible
+
+  Add `shouldFilterAtoms(loggerState)` that returns false when the logger
+  doesn't need to filter atoms. In that case `filterAtoms` returns the atoms
+  directly, skipping per-atom `shouldShowAtom` calls entirely.
+  No measurable impact on benchmarks.
+
+- 96a71bc: refactor: introduce LoggerHooks for centralized event routing
+
+  The logger wires internal jotai store hooks to new logger hooks
+  that also apply conditions (like if the logger is enabled, the atom
+  should be shown, ..) centrally.
+
+  This replaces the previous approach where each tracker self-registered
+  directly on storeHooks with repeated filtering logic.
+
+  Some scenarios show +5% improvement. All other scenarios are neutral
+  or within benchmark noise. No regressions.
+
 ## 5.1.0
 
 ### Minor Changes
