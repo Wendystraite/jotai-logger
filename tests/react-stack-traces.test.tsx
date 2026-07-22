@@ -148,7 +148,7 @@ describe('react stack traces', () => {
         ],
         [`initialized value of ${countAtom} to 0`, { value: 0 }],
 
-        [`transaction 2 - 1 event : [MyApp.MyCounterParent] MyCounter subscribed to ${countAtom}`],
+        [`transaction 2 - 1 event : [MyApp.MyCounterParent] subscribed to ${countAtom}`],
         [`mounted ${countAtom}`, { value: 0 }],
       ]);
     });
@@ -182,9 +182,7 @@ describe('react stack traces', () => {
         ],
         [`initialized value of ${countAtom} to 0`, { value: 0 }],
 
-        [
-          `transaction 2 - 1 event : [ComponentLevel2.ComponentLevel3] ComponentLevel4 subscribed to ${countAtom}`,
-        ],
+        [`transaction 2 - 1 event : [ComponentLevel2.ComponentLevel3] subscribed to ${countAtom}`],
         [`mounted ${countAtom}`, { value: 0 }],
       ]);
     });
@@ -285,7 +283,7 @@ describe('react stack traces', () => {
         ],
         [`initialized value of ${countAtom} to 0`, { value: 0 }],
 
-        [`transaction 2 - 1 event : [MyApp.MyCounterParent] MyCounter subscribed to ${countAtom}`],
+        [`transaction 2 - 1 event : [MyApp.MyCounterParent] subscribed to ${countAtom}`],
         [`mounted ${countAtom}`, { value: 0 }],
 
         [`transaction 3 - 1 event : [MyCounter.button] MyCounter set value of ${countAtom}`],
