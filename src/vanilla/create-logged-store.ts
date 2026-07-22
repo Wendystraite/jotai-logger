@@ -1,7 +1,12 @@
 import {
-  INTERNAL_buildStoreRev3 as buildStore,
-  INTERNAL_getBuildingBlocksRev3 as getBuildingBlocks,
-  INTERNAL_initializeStoreHooksRev3 as initializeStoreHooks,
+  INTERNAL_buildStoreRev4 as buildStore,
+  INTERNAL_getBuildingBlocksRev4 as getBuildingBlocks,
+  INTERNAL_initializeStoreHooksRev4 as initializeStoreHooks,
+  INTERNAL_KEY_atomStateMap,
+  INTERNAL_KEY_storeGet,
+  INTERNAL_KEY_storeHooks,
+  INTERNAL_KEY_storeSet,
+  INTERNAL_KEY_storeSub,
   type INTERNAL_AtomState as AtomState,
   type INTERNAL_BuildingBlocks as BuildingBlocks,
 } from 'jotai/vanilla/internals';
@@ -86,49 +91,25 @@ export function createLoggedStore(parentStore: Store, options: AtomLoggerOptions
   };
 
   const parentBuildingBlocks = getBuildingBlocks(parentStore);
-  const parentStoreGet = parentBuildingBlocks[21];
-  const parentStoreSet = parentBuildingBlocks[22];
-  const parentStoreSub = parentBuildingBlocks[23];
+  const parentStoreGet = parentBuildingBlocks[INTERNAL_KEY_storeGet];
+  const parentStoreSet = parentBuildingBlocks[INTERNAL_KEY_storeSet];
+  const parentStoreSub = parentBuildingBlocks[INTERNAL_KEY_storeSub];
 
   const storeHooks = initializeStoreHooks({});
 
-  const loggedStore = buildStore(
-    parentBuildingBlocks[0],
-    parentBuildingBlocks[1],
-    parentBuildingBlocks[2],
-    parentBuildingBlocks[3],
-    parentBuildingBlocks[4],
-    parentBuildingBlocks[5],
-    storeHooks,
-    parentBuildingBlocks[7],
-    parentBuildingBlocks[8],
-    parentBuildingBlocks[9],
-    parentBuildingBlocks[10],
-    parentBuildingBlocks[11],
-    parentBuildingBlocks[12],
-    parentBuildingBlocks[13],
-    parentBuildingBlocks[14],
-    parentBuildingBlocks[15],
-    parentBuildingBlocks[16],
-    parentBuildingBlocks[17],
-    parentBuildingBlocks[18],
-    parentBuildingBlocks[19],
-    parentBuildingBlocks[20],
-    (buildingBlocks, store, ...args) => {
+  const loggedStore = buildStore({
+    ...parentBuildingBlocks,
+    [INTERNAL_KEY_storeHooks]: storeHooks,
+    [INTERNAL_KEY_storeGet]: (buildingBlocks, store, ...args) => {
       return onStoreGet(parentStoreGet, store, buildingBlocks, loggerState, ...args);
     },
-    (buildingBlocks, store, ...args) => {
+    [INTERNAL_KEY_storeSet]: (buildingBlocks, store, ...args) => {
       return onStoreSet(parentStoreSet, store, buildingBlocks, loggerState, ...args);
     },
-    (buildingBlocks, store, ...args) => {
+    [INTERNAL_KEY_storeSub]: (buildingBlocks, store, ...args) => {
       return onStoreSub(parentStoreSub, store, buildingBlocks, loggerState, ...args);
     },
-    parentBuildingBlocks[24],
-    parentBuildingBlocks[25],
-    parentBuildingBlocks[26],
-    parentBuildingBlocks[27],
-    parentBuildingBlocks[28],
-  );
+  });
 
   const buildingBlocks = getBuildingBlocks(loggedStore);
 
@@ -204,7 +185,7 @@ function createLoggerHooks(
   storeHooks.r.add(undefined, (atom) => {
     if (!loggerState.options.enabled) return;
 
-    const atomStateMap = buildingBlocks[0];
+    const atomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
     const atomState = atomStateMap.get(atom);
 
     /* v8 ignore next -- storeHooks.r fires only after atomState is set by setAtomStateValueOrPromise -- @preserve */

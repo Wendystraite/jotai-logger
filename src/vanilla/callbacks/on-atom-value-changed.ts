@@ -1,4 +1,7 @@
-import { INTERNAL_isPromiseLike as isPromiseLike } from 'jotai/vanilla/internals';
+import {
+  INTERNAL_KEY_registerAbortHandler,
+  INTERNAL_isPromiseLike as isPromiseLike,
+} from 'jotai/vanilla/internals';
 import type { INTERNAL_BuildingBlocks as BuildingBlocks } from 'jotai/vanilla/internals';
 
 import { addEventToTransaction } from '../transactions/add-event-to-transaction.js';
@@ -78,7 +81,7 @@ export function onAtomValueChanged(
     });
   }
 
-  const registerAbortHandler = buildingBlocks[26];
+  const registerAbortHandler = buildingBlocks[INTERNAL_KEY_registerAbortHandler];
   registerAbortHandler(buildingBlocks, store, newPromise, () => {
     isAborted = true;
     if (isInitialValue) {

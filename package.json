@@ -35,7 +35,7 @@
     "benny": "3.7.1",
     "eslint": "10.7.0",
     "jiti": "2.7.0",
-    "jotai": "2.20.2",
+    "jotai": "v3.0.0-alpha.0",
     "jotai-devtools": "0.14.0",
     "jotai-family": "1.0.2",
     "jotai-loadable": "1.0.0",

@@ -1,4 +1,7 @@
-import { INTERNAL_isPromiseLike as isPromiseLike } from 'jotai/vanilla/internals';
+import {
+  INTERNAL_KEY_atomStateMap,
+  INTERNAL_isPromiseLike as isPromiseLike,
+} from 'jotai/vanilla/internals';
 import type { INTERNAL_BuildingBlocks as BuildingBlocks } from 'jotai/vanilla/internals';
 
 import type { AnyAtom } from '../types/event.js';
@@ -9,7 +12,7 @@ export function getAtomValue(
   buildingBlocks: Readonly<BuildingBlocks>,
   atom: AnyAtom,
 ): { hasValue: boolean; value?: unknown } {
-  const parentAtomStateMap = buildingBlocks[0];
+  const parentAtomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
   const state = parentAtomStateMap.get(atom);
   const value = state?.v;
   if (isPromiseLike(value)) {
