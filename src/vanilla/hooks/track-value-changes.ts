@@ -1,6 +1,7 @@
-import type {
-  INTERNAL_BuildingBlocks as BuildingBlocks,
-  INTERNAL_AtomState as AtomState,
+import {
+  type INTERNAL_BuildingBlocks as BuildingBlocks,
+  type INTERNAL_AtomState as AtomState,
+  INTERNAL_KEY_atomStateMap,
 } from 'jotai/vanilla/internals';
 
 import { onAtomValueChanged } from '../callbacks/on-atom-value-changed.js';
@@ -36,7 +37,7 @@ export function trackValueChanges(
 
   /** Emit changed (or initialized for write-before-read) when storeHooks.c fires. */
   const onVisibleAtomChanged = (atom: AnyAtom) => {
-    const atomStateMap = buildingBlocks[0];
+    const atomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
     const atomState = atomStateMap.get(atom);
 
     if (!atomState || !('v' in atomState)) return;

@@ -2,7 +2,6 @@
 import { render } from '@testing-library/react';
 import { atom, createStore, useStore } from 'jotai';
 import { useAtomsDevtools } from 'jotai-devtools';
-import type { Store } from 'jotai/vanilla/store';
 import {
   type Mock,
   type MockInstance,
@@ -17,6 +16,7 @@ import {
 import { consoleFormatter } from '../src/formatters/console/index.js';
 import { AtomLoggerProvider, createLoggedStore, isLoggedStore } from '../src/index.js';
 import type { AtomLoggerOptions } from '../src/vanilla/types/options.js';
+import type { Store } from '../src/vanilla/types/store.js';
 
 function isDevtoolsStore(store: Store): boolean {
   return 'get_internal_weak_map' in store;

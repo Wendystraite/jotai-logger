@@ -1,9 +1,10 @@
 import { atom } from 'jotai';
 import { createStore } from 'jotai/vanilla';
 import {
-  INTERNAL_buildStoreRev3 as buildStore,
-  INTERNAL_getBuildingBlocksRev3 as getBuildingBlocks,
-  INTERNAL_initializeStoreHooksRev3 as initializeStoreHooks,
+  INTERNAL_buildStoreRev4 as buildStore,
+  INTERNAL_getBuildingBlocksRev4 as getBuildingBlocks,
+  INTERNAL_initializeStoreHooksRev4 as initializeStoreHooks,
+  INTERNAL_KEY_storeHooks,
   type INTERNAL_BuildingBlocks as BuildingBlocks,
 } from 'jotai/vanilla/internals';
 import {
@@ -238,21 +239,23 @@ describe('store', () => {
     const loggedStore = createLoggedStore(parentStore);
 
     const loggedStoreBuildingBlocks = getBuildingBlocks(loggedStore);
-    const childStoreStoreHooks = initializeStoreHooks(loggedStoreBuildingBlocks[6]);
-    const childStoreBuildingBlocks: BuildingBlocks = [...loggedStoreBuildingBlocks];
-    childStoreBuildingBlocks[6] = childStoreStoreHooks;
-    const childStore = buildStore(...childStoreBuildingBlocks);
+    const childStoreStoreHooks = initializeStoreHooks(
+      loggedStoreBuildingBlocks[INTERNAL_KEY_storeHooks],
+    );
+    const childStoreBuildingBlocks: BuildingBlocks = { ...loggedStoreBuildingBlocks };
+    childStoreBuildingBlocks[INTERNAL_KEY_storeHooks] = childStoreStoreHooks;
+    const childStore = buildStore(childStoreBuildingBlocks);
 
     expect(isLoggedStore(parentStore)).toBeFalsy();
     expect(isLoggedStore(loggedStore)).toBeTruthy();
     expect(isLoggedStore(childStore)).toBeFalsy();
 
     // The logged store and its child share the same hooks, so operations on both trigger the logger's callbacks.
-    expect(getBuildingBlocks(childStore)[6]).toBe(childStoreStoreHooks);
-    expect(getBuildingBlocks(loggedStore)[6]).toBe(childStoreStoreHooks);
+    expect(getBuildingBlocks(childStore)[INTERNAL_KEY_storeHooks]).toBe(childStoreStoreHooks);
+    expect(getBuildingBlocks(loggedStore)[INTERNAL_KEY_storeHooks]).toBe(childStoreStoreHooks);
 
     // The parent store keeps its own separate hooks so its operations never trigger logger callbacks.
-    expect(getBuildingBlocks(parentStore)[6]).not.toBe(childStoreStoreHooks);
+    expect(getBuildingBlocks(parentStore)[INTERNAL_KEY_storeHooks]).not.toBe(childStoreStoreHooks);
   });
 
   it('should not log transactions performed through the parent store', () => {
@@ -310,7 +313,7 @@ describe('store', () => {
 
     const parentStore = createStore();
     const loggedStore = createLoggedStore(parentStore, { formatter, synchronous: true });
-    const childStore = buildStore(...getBuildingBlocks(loggedStore));
+    const childStore = buildStore(getBuildingBlocks(loggedStore));
 
     const testAtom = atom(0);
     childStore.set(testAtom, 1);

@@ -1,5 +1,8 @@
 import type { Atom } from 'jotai';
-import type { INTERNAL_BuildingBlocks as BuildingBlocks } from 'jotai/vanilla/internals';
+import type {
+  INTERNAL_BuildingBlocks as BuildingBlocks,
+  INTERNAL_KEY_storeGet,
+} from 'jotai/vanilla/internals';
 
 import { endTransaction } from '../transactions/end-transaction.js';
 import { startTransaction } from '../transactions/start-transaction.js';
@@ -7,7 +10,7 @@ import type { AtomLoggerStoreState, Store } from '../types/store.js';
 import { AtomTransactionTypes } from '../types/transaction.js';
 
 export function onStoreGet<TValue>(
-  parentStoreGet: BuildingBlocks[21],
+  parentStoreGet: BuildingBlocks[typeof INTERNAL_KEY_storeGet],
   store: Store,
   buildingBlocks: Readonly<BuildingBlocks>,
   loggerState: AtomLoggerStoreState,

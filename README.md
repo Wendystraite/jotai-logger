@@ -38,7 +38,7 @@ pnpm install jotai-logger
 
 ## Compatibility
 
-ESM Only. Compatible with React 17+ and Jotai 2.20+.
+ESM Only. Compatible with React 17+ and Jotai 3+.
 See the table below for older Jotai versions.
 
 <details>
@@ -50,6 +50,7 @@ See the table below for older Jotai versions.
 | >= 3.0.0     | >=17.0.0                                   | >= 2.14.0 < 2.18.0                       | >= 0.13.0                                                   |
 | >= 4.0.0     | >=17.0.0                                   | >= 2.18.0 < 2.20.0                       | >= 0.13.0                                                   |
 | >= 5.0.0     | >=17.0.0                                   | >= 2.20.0                                | >= 0.14.0                                                   |
+| >= 6.0.0     | >=17.0.0                                   | >= 3.0.0                                 | >= 0.15.0                                                   |
 
 </details>
 

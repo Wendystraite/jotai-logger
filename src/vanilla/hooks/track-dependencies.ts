@@ -1,6 +1,8 @@
-import type {
-  INTERNAL_BuildingBlocks as BuildingBlocks,
-  INTERNAL_AtomState as AtomState,
+import {
+  type INTERNAL_BuildingBlocks as BuildingBlocks,
+  type INTERNAL_AtomState as AtomState,
+  INTERNAL_KEY_atomStateMap,
+  INTERNAL_KEY_mountedMap,
 } from 'jotai/vanilla/internals';
 
 import { addEventToTransaction } from '../transactions/add-event-to-transaction.js';
@@ -84,8 +86,8 @@ export function trackDependencies(
    * so `dep.t` is already final here. Patch each dep's events with the complete dependents set.
    */
   const updateDependentsOfAtomDependenciesInEvents = (atom: AnyAtom) => {
-    const atomStateMap = buildingBlocks[0];
-    const mountedMap = buildingBlocks[1];
+    const atomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
+    const mountedMap = buildingBlocks[INTERNAL_KEY_mountedMap];
 
     const atomState = atomStateMap.get(atom);
     /* v8 ignore next -- storeHooks.m fires only after mountAtom ensures atomState exists -- @preserve */

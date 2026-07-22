@@ -48,17 +48,17 @@ importers:
         specifier: 2.7.0
         version: 2.7.0
       jotai:
-        specifier: 2.20.2
-        version: 2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)
+        specifier: v3.0.0-alpha.0
+        version: 3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)
       jotai-devtools:
         specifier: 0.14.0
-        version: 0.14.0(@types/react@19.2.17)(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redux@5.0.1)
+        version: 0.14.0(@types/react@19.2.17)(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redux@5.0.1)
       jotai-family:
         specifier: 1.0.2
-        version: 1.0.2(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8))
+        version: 1.0.2(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8))
       jotai-loadable:
         specifier: 1.0.0
-        version: 1.0.0(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8))
+        version: 1.0.0(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8))
       jsdom:
         specifier: 29.1.1
         version: 29.1.1
@@ -1635,19 +1635,13 @@ packages:
     peerDependencies:
       jotai: ^2.3.0
 
-  jotai@2.20.2:
-    resolution: {integrity: sha512-aHB4CNb9qRcyf0mwSB6EO5bCGAjx8cTwFgOFCE2leOnTzqACbnSWG8XoWB3LxCT1Qoj03I1OWAHszDmN4uHb/w==}
-    engines: {node: '>=12.20.0'}
+  jotai@3.0.0-alpha.0:
+    resolution: {integrity: sha512-g5QiW70SgjIKMuw4js6j2dqHuXIib22qUL68ndCzym2i3RIcee78ftKflGtDJLkH+u1Fykjg4sfCx46+e3nkFA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@babel/core': '>=7.0.0'
-      '@babel/template': '>=7.0.0'
-      '@types/react': '>=17.0.0'
-      react: '>=17.0.0'
+      '@types/react': '>=18.0.0'
+      react: '>=18.0.0'
     peerDependenciesMeta:
-      '@babel/core':
-        optional: true
-      '@babel/template':
-        optional: true
       '@types/react':
         optional: true
       react:
@@ -4032,7 +4026,7 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  jotai-devtools@0.14.0(@types/react@19.2.17)(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redux@5.0.1):
+  jotai-devtools@0.14.0(@types/react@19.2.17)(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(redux@5.0.1):
     dependencies:
       '@mantine/code-highlight': 7.17.4(@mantine/core@7.17.4(@mantine/hooks@7.17.4(react@19.2.8))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@mantine/hooks@7.17.4(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@mantine/core': 7.17.4(@mantine/hooks@7.17.4(react@19.2.8))(@types/react@19.2.17)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -4040,7 +4034,7 @@ snapshots:
       '@redux-devtools/extension': 3.3.0(redux@5.0.1)
       clsx: 2.1.1
       javascript-stringify: 2.1.0
-      jotai: 2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)
+      jotai: 3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)
       jsondiffpatch: 0.5.0
       react: 19.2.8
       react-base16-styling: 0.9.1
@@ -4052,17 +4046,16 @@ snapshots:
       - react-dom
       - redux
 
-  jotai-family@1.0.2(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)):
+  jotai-family@1.0.2(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)):
     dependencies:
-      jotai: 2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)
+      jotai: 3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)
 
-  jotai-loadable@1.0.0(jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)):
+  jotai-loadable@1.0.0(jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)):
     dependencies:
-      jotai: 2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8)
+      jotai: 3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8)
 
-  jotai@2.20.2(@babel/template@7.29.7)(@types/react@19.2.17)(react@19.2.8):
+  jotai@3.0.0-alpha.0(@types/react@19.2.17)(react@19.2.8):
     optionalDependencies:
-      '@babel/template': 7.29.7
       '@types/react': 19.2.17
       react: 19.2.8
 

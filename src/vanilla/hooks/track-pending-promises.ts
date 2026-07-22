@@ -1,4 +1,7 @@
-import { INTERNAL_isPromiseLike as isPromiseLike } from 'jotai/vanilla/internals';
+import {
+  INTERNAL_KEY_atomStateMap,
+  INTERNAL_isPromiseLike as isPromiseLike,
+} from 'jotai/vanilla/internals';
 import type {
   INTERNAL_BuildingBlocks as BuildingBlocks,
   INTERNAL_AtomState as AtomState,
@@ -21,7 +24,7 @@ export function trackPendingPromises(
   const onAtomRead = (_atom: AnyAtom, atomState: AtomState) => {
     if (!isPromiseLike(atomState.v)) return;
 
-    const atomStateMap = buildingBlocks[0];
+    const atomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
     for (const dependency of atomState.d.keys()) {
       if (!shouldShowAtom(loggerState, dependency)) continue;
       const dependencyAtomState = atomStateMap.get(dependency);

@@ -1,9 +1,9 @@
 import { Provider, useStore } from 'jotai';
-import type { Store } from 'jotai/vanilla/store';
 import { useMemo, useRef, type PropsWithChildren, type ReactNode } from 'react';
 
 import { createLoggedStore } from '../vanilla/create-logged-store.js';
 import type { AtomLoggerOptions } from '../vanilla/types/options.js';
+import type { Store } from '../vanilla/types/store.js';
 
 /**
  * Provider that wraps a Jotai store with atom logging.

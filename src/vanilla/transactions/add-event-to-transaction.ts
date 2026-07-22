@@ -1,4 +1,8 @@
-import type { INTERNAL_BuildingBlocks as BuildingBlocks } from 'jotai/vanilla/internals';
+import {
+  INTERNAL_KEY_atomStateMap,
+  INTERNAL_KEY_mountedMap,
+  type INTERNAL_BuildingBlocks as BuildingBlocks,
+} from 'jotai/vanilla/internals';
 
 import { AtomEventTypes, type AtomEvent } from '../types/event.js';
 import type { AtomLoggerStoreState } from '../types/store.js';
@@ -58,12 +62,12 @@ function setStateInEvent(
   const dependencies = loggerState.dependenciesMap.get(event.atom);
   if (dependencies?.size) event.dependencies = dependencies;
 
-  const parentMountedMap = buildingBlocks[1];
+  const parentMountedMap = buildingBlocks[INTERNAL_KEY_mountedMap];
   const mountedState = parentMountedMap.get(event.atom);
   const dependents = filterAtoms(mountedState?.t, loggerState);
   if (dependents?.size) event.dependents = dependents;
 
-  const parentAtomStateMap = buildingBlocks[0];
+  const parentAtomStateMap = buildingBlocks[INTERNAL_KEY_atomStateMap];
   const atomState = parentAtomStateMap.get(event.atom);
   const pendingPromises = filterAtoms(atomState?.p, loggerState);
   if (pendingPromises?.size) event.pendingPromises = pendingPromises;
